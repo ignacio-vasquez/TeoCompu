@@ -1,0 +1,11 @@
+2. COMPUTABILIDAD
+
+Si, Subset Sum se puede resolver mediante un algoritmo y una maquina de Turing. Para un conjunto con n elementos hay 2^n subconjuntos. El algoritmo prueba cada seleccion, suma sus elementos y compara el resultado con el objetivo. Si encuentra una suma igual, acepta. Si prueba todas las selecciones y ninguna sirve, rechaza. La cantidad de selecciones es finita, por lo que el procedimiento siempre termina. Entonces el lenguaje es recursivo (decidible) y tambien recursivamente enumerable.
+
+La maquina de este trabajo representa los valores en forma unaria sobre una cinta. Usa marcas p para los elementos elegidos y marcas n para el objetivo. Va buscando parejas opuestas y las cancela. Si se cancelan todas, acepta esa seleccion. Si queda alguna marca, prueba la siguiente seleccion. El programa ejecuta la tabla de transiciones; no hace la busqueda de sumas con una funcion aparte.
+
+3. COMPLEJIDAD
+
+La version clasica de decision de Subset Sum con enteros positivos es NP-completa. Pertenece a NP porque una seleccion de elementos sirve como certificado: se suman los valores elegidos y se comprueba si dan el objetivo, lo que se puede hacer en tiempo polinomial respecto del largo de la entrada. Es NP-completa porque, ademas de estar en NP, cualquier problema de NP puede reducirse a Subset Sum en tiempo polinomial.
+
+En nuestra entrada se admiten enteros positivos, cero y negativos. Esta version general tambien pertenece a NP porque se verifica una seleccion sumando sus valores. Es NP-dura porque incluye como caso particular la version clasica con enteros positivos. Los ceros se pueden quitar sin cambiar las sumas posibles. La busqueda de la maquina prueba hasta 2^n selecciones y puede tardar mucho. Eso describe el algoritmo usado; no demuestra que sea imposible encontrar otro algoritmo mas rapido. NP significa tiempo polinomial no determinista, no “no polinomial”.

@@ -1,0 +1,59 @@
+EVALUACION 4 - RESPUESTAS
+
+2. SEGUN LA TEORIA DE LA COMPUTABILIDAD, ?PUEDE RESOLVERSE
+MEDIANTE UNA MAQUINA DE TURING Y UN ALGORITMO? ?POR QUE?
+
+Si. El lenguaje de suma de subconjuntos es un lenguaje recursivo o decidible.
+Si S tiene n elementos, existen 2^n subconjuntos posibles. Un algoritmo
+puede probar cada uno, calcular su suma y compararla con T. Si encuentra
+uno que cumpla, acepta; si termina de probarlos todos, rechaza.
+
+Como el conjunto es finito, la cantidad de pruebas tambien es finita.
+Por eso existe una maquina de Turing que siempre se detiene para este
+problema. Puede tardar mucho, pero eso no significa que sea indecidible.
+Tambien pertenece a los lenguajes recursivamente enumerables, ya que
+todo lenguaje recursivo es recursivamente enumerable.
+
+En el programa, una tabla fija de transiciones recorre las selecciones
+de elementos y cancela marcas positivas y negativas en una sola cinta.
+La seleccion avanza hasta encontrar una solucion o agotar los subconjuntos.
+El subconjunto vacio tambien se considera y tiene suma cero.
+
+Para otras maquinas cargadas en el modo generico, no se puede garantizar
+que toda ejecucion termine: una maquina reconocedora de un lenguaje
+recursivamente enumerable puede no detenerse para una palabra que no
+pertenece a su lenguaje.
+
+3. SEGUN LA TEORIA DE LA COMPLEJIDAD, ?CUAL ES SU CATEGORIA?
+
+El problema general SUBSET SUM pertenece a NP y es NP-completo.
+Esto se refiere a su version de decision con numeros representados
+en binario o decimal, como los que ingresa el usuario.
+
+Pertenece a NP porque, si nos entregan un subconjunto como propuesta
+de solucion, podemos sumar sus elementos y comprobar si el resultado
+es T en tiempo polinomial respecto del tamano de la entrada.
+
+Es NP-completo porque, ademas de pertenecer a NP, cualquier problema
+de NP puede reducirse a el en tiempo polinomial. Este es un resultado
+conocido para SUBSET SUM; no se concluye solamente porque nuestro
+programa pruebe muchos subconjuntos.
+
+La busqueda exhaustiva puede tener que revisar los 2^n subconjuntos.
+Eso hace que el tiempo aumente rapidamente al agregar elementos.
+No se conoce un algoritmo polinomial para el caso general. No debe
+afirmarse que es imposible, porque eso depende de si P es distinto de NP.
+
+En esta implementacion se usan cantidades en unario dentro de la cinta:
+un numero de magnitud k requiere k marcas. Si L es la longitud de esa
+cinta, se usan O(L) celdas y el tiempo esta acotado por O(2^n * L^2).
+La conversion a unario puede aumentar mucho el tamano respecto de la
+entrada decimal. El costo de esta implementacion y la categoria general
+del problema son conceptos diferentes. La version con entrada unaria
+admite algoritmos polinomiales, aunque nuestro algoritmo siga enumerando.
+
+NP significa tiempo polinomial no determinista, no "no polinomial".
+
+FUENTE
+Cornell University, CS 4820, Subset Sum:
+https://www.cs.cornell.edu/courses/cs4820/2018fa/lectures/subset_sum.pdf

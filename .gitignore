@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+*.zip
+resultado.txt
+.DS_Store

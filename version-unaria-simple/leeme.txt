@@ -1,0 +1,70 @@
+EVALUACION 4 - SIMULADOR DE MAQUINA DE TURING
+
+1. REQUISITOS
+Python 3. No se necesita instalar librerias externas.
+Se usan json, sys, ast y pathlib, incluidas en Python.
+
+2. EJECUCION
+Ejecutar:
+    python3 main.py
+En Windows tambien se puede ejecutar:
+    py main.py
+El menu permite elegir:
+    1. Suma de subconjuntos
+    2. Otra maquina de Turing desde JSON
+Luego se elige si la palabra se ingresa por teclado o por archivo.
+Cada ejecucion procesa una palabra.
+
+3. ENTRADA PARA SUMA DE SUBCONJUNTOS
+Escribir los elementos separados por comas, un punto y coma y el objetivo:
+    3,34,4,12,5,2;9
+Esto representa S={3,34,4,12,5,2} y T=9.
+Se permiten espacios alrededor de los numeros, enteros negativos y cero.
+No escribir S=, T=, llaves ni corchetes.
+No repetir numeros, porque S se considera un conjunto.
+Para el conjunto vacio y objetivo cero escribir:
+    ;0
+El subconjunto vacio esta permitido y su suma es cero.
+
+4. ENTRADA Y SALIDA POR ARCHIVO
+Crear un archivo de texto UTF-8 con una sola linea, por ejemplo:
+    3,34,4,12,5,2;9
+En el menu elegir entrada por archivo e ingresar su ruta.
+El resultado se muestra en pantalla y se guarda como resultado.txt en la misma carpeta del archivo de entrada. Si ya existe, se reemplaza. El archivo de entrada no puede llamarse resultado.txt.
+Se permite un salto de linea al final, pero no varias palabras o lineas.
+
+5. RESULTADO
+Si encuentra un subconjunto, muestra:
+    Verdadero - Palabra aceptada
+    Subconjunto: [4, 5]
+Si no encuentra uno, muestra:
+    Falso - Palabra rechazada
+Puede existir mas de un subconjunto que sirva. Los errores de entrada o de archivo se muestran como errores.
+
+6. CINTA Y TRANSICIONES
+La maquina de suma tiene 14 estados y 82 transiciones. Usa una sola cinta.
+Cada p representa una unidad positiva y cada n una unidad negativa.
+E indica que un elemento no fue seleccionado y M que fue seleccionado.
+^ marca el inicio; # separa los elementos del objetivo; $ marca el final.
+El blanco es _. El objetivo se escribe con el signo contrario, para revisar si la suma de la seleccion menos el objetivo da cero.
+
+Por ejemplo, 2,1;3 se prepara como:
+    ^EppEp#nnn$
+Si se seleccionan los dos elementos, los encabezados pasan a M:
+    ^MppMp#nnn$
+La maquina marca una p y busca una n para cancelarlas. Si logra cancelar todas, acepta. Si quedan marcas, restaura la cinta y prueba otra seleccion. E equivale a no elegir el elemento y M a elegirlo. La enumeracion comienza con el conjunto vacio y termina despues de probar todas las selecciones.
+Los movimientos de esta maquina son I (izquierda) y D (derecha).
+
+7. VARIABLES Y MODO GENERICO
+La funcion maquina_subconjuntos() define alfabeto_cinta, alfabeto_entrada, vacio, estados, estado_inicial, estado_aceptacion, estado_rechazo y transiciones.
+La opcion 2 permite cargar otra maquina desde un archivo JSON. Si se presiona Enter, se carga transiciones.json, que contiene el ejemplo de a y b usado en la Evaluacion 3; no es la tabla de Subset Sum.
+Cada transicion indica estado siguiente, simbolo que se escribe y movimiento. Una transicion ausente produce rechazo. Las maquinas genericas pueden no detenerse; se puede interrumpir con Ctrl+C, pero eso no significa que la palabra haya sido rechazada.
+
+8. LIMITACIONES
+La representacion de los numeros es unaria. Por ejemplo, el numero 100 necesita 100 marcas en la cinta. Por eso los numeros grandes necesitan mucho espacio. Ademas, para n elementos se prueban hasta 2^n selecciones. Esta version es para estudiar el funcionamiento de la maquina, no para resolver entradas grandes.
+
+9. ARCHIVOS
+main.py: simulador, maquina de Subset Sum y cabecera de integrantes.
+transiciones.json: ejemplo de maquina para el modo generico.
+leeme.txt: instrucciones de uso.
+respuestas.txt: respuestas a las preguntas de computabilidad y complejidad.

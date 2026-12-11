@@ -1,0 +1,11 @@
+2. COMPUTABILIDAD
+
+Si. El lenguaje de Subset Sum es decidible para entradas formadas por un conjunto finito de enteros no negativos y un objetivo. Una maquina de Turing puede enumerar las selecciones posibles de elementos, calcular la suma de cada seleccion y compararla con el objetivo. Si encuentra una suma igual, acepta. Si termina de revisar todas las selecciones sin encontrarla, rechaza. Como para un conjunto de n elementos hay 2^n selecciones, la enumeracion siempre es finita. Por tanto, existe un algoritmo que termina para toda entrada valida; el lenguaje es recursivo y, en consecuencia, tambien recursivamente enumerable.
+
+La maquina implementada realiza esta busqueda sobre una cinta: representa una seleccion mediante marcas, calcula las sumas con transiciones y compara el resultado con el objetivo. El simulador ejecuta la tabla de transiciones; no calcula por su cuenta la solucion de Subset Sum.
+
+3. COMPLEJIDAD
+
+La version clasica de decision de Subset Sum, con enteros positivos codificados en binario, pertenece a NP: si se entrega como certificado un subconjunto, se puede sumar sus elementos y comparar el resultado con T en tiempo polinomial respecto del tamano de la entrada. Ademas, es NP-completa: es un problema de NP y los problemas de la clase NP pueden reducirse a ella mediante una reduccion polinomial. Nuestra entrada permite tambien el valor cero; quitar los ceros de S no cambia las sumas posibles, asi que esta extension conserva la misma clasificacion. El conjunto vacio se admite y su suma se define como cero.
+
+La codificacion decimal usual tiene longitud proporcional a la codificacion binaria, por lo que conserva esta clasificacion. La enumeracion usada por la maquina es correcta y termina, pero en el peor caso examina 2^n selecciones; por ello, este procedimiento no es polinomial en la cantidad de elementos. NP significa tiempo polinomial no determinista; no significa que se haya demostrado que no existe un algoritmo determinista polinomial. No se conoce una solucion polinomial general para Subset Sum, y NP-completitud por si sola no demuestra que P sea distinto de NP.

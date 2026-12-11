@@ -1,0 +1,43 @@
+EVALUACION 4 - SIMULADOR DE MAQUINA DE TURING PARA SUBSET SUM
+
+Integrantes:
+Eric Cerna Lizama - 22.127.660-4
+Pablo Cofre Gonzalez - 21.918.223-6
+Ignacio Vasquez Rodriguez - 21.954.896-6
+
+REQUISITOS
+Se requiere Python 3. No se necesitan librerias externas; el programa usa modulos incluidos en Python.
+
+ARCHIVOS NECESARIOS PARA EJECUTAR
+- main.py: simulador generico de maquina de Turing.
+- transiciones.json: definicion de la maquina que decide Subset Sum.
+Deben permanecer juntos en la misma carpeta. generar_maquina.py permite reconstruir transiciones.json, pero no es necesario para ejecutar el programa. verificar_maquina.py y la carpeta pruebas son herramientas internas de comprobacion.
+
+EJECUCION DESDE TECLADO
+Abra una terminal en la carpeta y ejecute:
+    python3 main.py
+En Windows tambien puede usar:
+    py main.py
+Escriba una palabra y presione Enter.
+
+EJECUCION DESDE ARCHIVO
+Cree un archivo de texto plano con exactamente una palabra en una linea y ejecute:
+    python3 main.py --entrada entrada.txt
+El resultado se muestra en pantalla y se guarda en salida.txt junto al archivo de entrada. Para elegir otra ruta:
+    python3 main.py --entrada entrada.txt --salida resultado.txt
+El archivo admite UTF-8 y un salto de linea final.
+
+FORMATO DE LA PALABRA
+Escriba los elementos del conjunto separados por comas y separe el conjunto del objetivo con punto y coma. No use llaves ni espacios.
+Ejemplo:
+    3,34,4,12,5,2;9
+El conjunto vacio se representa dejando vacio el lado izquierdo: ;0
+Se aceptan enteros decimales no negativos. Se eliminan ceros iniciales y elementos repetidos, porque S se interpreta como conjunto. Por ejemplo, 03,3,04;007 se normaliza a 3,4;7. El orden de los elementos no afecta la respuesta.
+
+SALIDA
+El programa informa "Palabra aceptada" o "Palabra rechazada". Las entradas con formato incorrecto se rechazan; los caracteres que no pertenecen al alfabeto informado generan un error de entrada. Al procesar un archivo, la misma respuesta se escribe en el archivo de salida.
+
+CONFIGURACION
+Por defecto se carga transiciones.json desde la carpeta de main.py. Para ejecutar otra maquina compatible:
+    python3 main.py --configuracion otra_maquina.json
+La configuracion declara alfabeto de cinta y de entrada, blanco, estados, estado inicial, estados de aceptacion y rechazo, y transiciones. El simulador ejecuta las transiciones sobre una cinta, sin limite artificial de pasos, y admite movimientos I (izquierda) y D (derecha).

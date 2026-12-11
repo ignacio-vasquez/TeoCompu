@@ -1,0 +1,104 @@
+EVALUACION 4 - SIMULADOR DE MAQUINA DE TURING
+
+1. REQUISITOS
+Python 3. No se necesita instalar librerias externas.
+Se usan json, sys, ast y pathlib, incluidas en Python.
+
+2. EJECUCION
+Ejecutar:
+    python main.py
+El menu permite elegir:
+    1. Suma de subconjuntos
+    2. Otra maquina de Turing desde JSON
+Luego permite elegir entrada por teclado o por archivo.
+Cada ejecucion procesa una palabra.
+
+3. ENTRADA PARA SUMA DE SUBCONJUNTOS
+Escribir los elementos separados por comas, un punto y coma y el objetivo:
+    3,34,4,12,5,2;9
+Esto representa S={3,34,4,12,5,2} y T=9.
+Se admiten espacios alrededor de los numeros, enteros negativos y cero.
+No escribir S=, T=, llaves ni corchetes.
+No se permiten numeros repetidos, porque S es un conjunto.
+Para el conjunto vacio y objetivo cero:
+    ;0
+El subconjunto vacio esta permitido y su suma es cero.
+
+4. ENTRADA Y SALIDA POR ARCHIVO
+Crear un archivo de texto UTF-8, por ejemplo entrada.txt, con una sola linea:
+    3,34,4,12,5,2;9
+En el menu elegir la entrada por archivo e ingresar su ruta.
+Se muestra el resultado y se guarda resultado.txt en la misma carpeta
+que el archivo de entrada. Se reemplaza resultado.txt si ya existe.
+El archivo de entrada no puede llamarse resultado.txt.
+Se permite un salto de linea final, pero no varias palabras o lineas.
+Las rutas relativas se buscan desde la carpeta actual de la terminal.
+
+5. RESULTADO
+Si existe una solucion:
+    Verdadero - Palabra aceptada
+    Subconjunto: [4, 5]
+Si no existe:
+    Falso - Palabra rechazada
+Puede encontrarse otro subconjunto valido. Los errores de entrada o de
+archivos se informan como errores y no como respuestas falsas.
+
+6. CINTA Y TRANSICIONES
+La maquina de suma usa 14 estados y una tabla fija de 82 transiciones.
+La tabla es la misma para todos los conjuntos y objetivos.
+Cada p representa +1 y cada n representa -1.
+E indica un elemento excluido y M un elemento seleccionado.
+^ indica el comienzo; # separa los elementos del objetivo; $ indica el final.
+El blanco es _. El objetivo se escribe con el signo contrario, para
+comprobar si suma(subconjunto) - objetivo = 0.
+
+Ejemplo: 2,1;3 se codifica como:
+    ^EppEp#nnn$
+Al seleccionar ambos elementos:
+    ^MppMp#nnn$
+La maquina convierte sus marcas a P y N y empareja una positiva con una
+negativa. Las marcas usadas quedan como x e y. Si no sobra ninguna,
+acepta. Si sobra alguna, restaura la cinta y cambia la seleccion.
+La seleccion avanza como un contador: E es 0 y M es 1. Al agotarse todas
+las selecciones, rechaza. Se empieza con el subconjunto vacio.
+El cero se representa con un encabezado E sin marcas numericas.
+El simulador solo ejecuta lectura, escritura y movimiento en una cinta.
+Los movimientos de la maquina de suma son siempre izquierda o derecha.
+
+7. VARIABLES DE CONFIGURACION Y MODO GENERICO
+maquina_subconjuntos() declara los ocho campos requeridos:
+alfabeto_cinta, alfabeto_entrada, vacio, estados, estado_inicial,
+estado_aceptacion, estado_rechazo y transiciones.
+Su alfabeto de entrada es ^Epn#$ y el de cinta agrega M, P, N, x, y y _.
+La palabra numerica escrita por el usuario se convierte primero a marcas.
+
+La opcion 2 conserva el simulador de la Evaluacion 3. Permite ingresar la
+ruta de un JSON; Enter carga transiciones.json junto al programa.
+El JSON incluido se conserva sin cambios y describe la maquina anterior
+de a/b; no es la tabla de suma de subconjuntos.
+Cada transicion tiene una clave (estado, simbolo) y tres valores:
+estado siguiente, escritura y movimiento.
+Ejemplo: "('q0', 'a')": ["q1", "X", "D"]
+I significa izquierda y D derecha. En este modo se conserva el guion
+como no escritura y no movimiento, compatible con la Evaluacion 3.
+Una regla ausente produce rechazo. Las celdas no escritas son blancos.
+No hay un limite artificial de pasos. Otras maquinas pueden no detenerse;
+se puede interrumpir con Ctrl+C, sin que eso signifique rechazo.
+
+8. LIMITACIONES
+La representacion de cantidades es unaria: el numero 100 ocupa 100 marcas.
+Es mas facil de seguir que la aritmetica binaria, pero los numeros grandes
+requieren mucho espacio. Ademas, puede haber 2^n subconjuntos.
+Sea L la longitud de la cinta codificada: L = n + suma(|S_i|) + |T| + 3.
+La cinta requiere O(L) celdas y el peor tiempo de busqueda esta acotado por
+O(2^n * L^2) transiciones. La tabla de estados tiene tamano constante.
+Esta implementacion es educativa y no esta pensada para entradas grandes.
+
+9. ARCHIVOS PARA LA ENTREGA
+main.py: programa principal y cabecera de integrantes.
+transiciones.json: maquina original para probar el modo generico.
+leeme.txt: estas instrucciones.
+respuestas.txt: respuestas teoricas de las preguntas 2 y 3.
+Los archivos .original y .antes_simplificar son respaldos y no se necesitan
+en la entrega. Comprimir los cuatro archivos principales con los nombres
+de los integrantes y EVALUACION_4, segun el enunciado.
