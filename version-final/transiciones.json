@@ -1,23 +1,26 @@
 {
-    "alfabeto_cinta": ["a", "b", "X", "_"],
+    "alfabeto_cinta": ["a", "b", "X", "Y", "_"],
     "alfabeto_entrada": ["a", "b"],
     "vacio": "_",
-    "estados": ["q0", "q1", "q2", "q_acceptado", "q_rechazo"],
+    "estados": ["q0", "q1", "q2", "q3", "q_acceptado", "q_rechazo"],
     "estado_inicial": "q0",
     "estado_aceptacion": "q_acceptado",
     "estado_rechazo": "q_rechazo",
     "transiciones": {
         "('q0', 'a')": ["q1", "X", "D"],
         "('q0', 'b')": ["q_rechazo", "b", "D"],
-        "('q0', 'X')": ["q0", "X", "D"],
-        "('q0', '_')": ["q_acceptado", "_", "D"],
+        "('q0', 'Y')": ["q3", "Y", "D"],
+        "('q0', '_')": ["q_rechazo", "_", "D"],
         "('q1', 'a')": ["q1", "a", "D"],
-        "('q1', 'b')": ["q2", "X", "I"],
-        "('q1', 'X')": ["q1", "X", "D"],
+        "('q1', 'Y')": ["q1", "Y", "D"],
+        "('q1', 'b')": ["q2", "Y", "I"],
         "('q1', '_')": ["q_rechazo", "_", "D"],
         "('q2', 'a')": ["q2", "-", "I"],
-        "('q2', 'b')": ["q2", "-", "I"],
-        "('q2', 'X')": ["q2", "-", "I"],
-        "('q2', '_')": ["q0", "_", "D"]
+        "('q2', 'Y')": ["q2", "-", "I"],
+        "('q2', 'X')": ["q0", "X", "D"],
+        "('q3', 'Y')": ["q3", "Y", "D"],
+        "('q3', 'a')": ["q_rechazo", "a", "D"],
+        "('q3', 'b')": ["q_rechazo", "b", "D"],
+        "('q3', '_')": ["q_acceptado", "_", "D"]
     }
 }
