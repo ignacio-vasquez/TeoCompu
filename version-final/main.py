@@ -1,14 +1,14 @@
-"""Evaluación 4: simulador de máquina de Turing y suma de subconjuntos.
+"""Evaluacion 4: simulador de maquina de Turing y suma de subconjuntos.
 
 Integrantes:
 - Eric Cerna Lizama - 22.627.660-4
-- Pablo Cofré González - 21.918.223-6
-- Ignacio Vásquez Rodríguez - 21.954.896-6
+- Pablo Cofre Gonzalez - 21.918.223-6
+- Ignacio Vasquez Rodriguez - 21.954.896-6
 
-Resumen: amplía el simulador determinista de una cinta (movimientos I y D) para
+Resumen: amplia el simulador determinista de una cinta (movimientos I y D) para
 decidir Subset Sum desde subset_sum.json. Codifica S y T en unario con signo
 (p para +1, n para -1), prueba selecciones (E excluido, M incluido) y cancela
-marcas opuestas. También permite cargar otras máquinas desde JSON por teclado o archivo.
+marcas opuestas. Tambien permite cargar otras maquinas desde JSON por teclado o archivo.
 """
 
 import json
@@ -38,16 +38,16 @@ def preparar_transiciones(transiciones_json):
         try:
             par = literal_eval(clave)
         except (ValueError, SyntaxError):
-            raise ValueError(f"Clave de transición inválida: {clave}") from None
+            raise ValueError(f"Clave de transicion invalida: {clave}") from None
 
         if not isinstance(par, tuple) or len(par) != 2:
-            raise ValueError(f"La clave debe contener un estado y un símbolo: {clave}")
+            raise ValueError(f"La clave debe contener un estado y un simbolo: {clave}")
         if not all(isinstance(elemento, str) for elemento in par):
-            raise ValueError(f"El estado y el símbolo deben ser texto: {clave}")
+            raise ValueError(f"El estado y el simbolo deben ser texto: {clave}")
         if not isinstance(instruccion, list) or len(instruccion) != 3:
-            raise ValueError(f"La transición debe indicar estado, escritura y movimiento: {clave}")
+            raise ValueError(f"La transicion debe indicar estado, escritura y movimiento: {clave}")
         if par in transiciones:
-            raise ValueError(f"Transición repetida: {clave}")
+            raise ValueError(f"Transicion repetida: {clave}")
 
         transiciones[par] = instruccion
     return transiciones
@@ -59,7 +59,7 @@ def validar_configuracion(configuracion):
         "estado_inicial", "estado_aceptacion", "estado_rechazo", "transiciones",
     ]
     if not isinstance(configuracion, dict):
-        raise ValueError("La configuración debe ser un objeto JSON")
+        raise ValueError("La configuracion debe ser un objeto JSON")
     for campo in campos:
         if campo not in configuracion:
             raise ValueError(f"Falta el campo: {campo}")
@@ -69,7 +69,7 @@ def validar_configuracion(configuracion):
         if not isinstance(valores, list):
             raise ValueError(f"El campo {campo} debe ser una lista")
         if not all(isinstance(valor, str) and valor for valor in valores):
-            raise ValueError(f"El campo {campo} debe contener textos no vacíos")
+            raise ValueError(f"El campo {campo} debe contener textos no vacios")
         if len(valores) != len(set(valores)):
             raise ValueError(f"El campo {campo} contiene elementos repetidos")
 
@@ -77,9 +77,9 @@ def validar_configuracion(configuracion):
     cinta = configuracion["alfabeto_cinta"]
     entrada = configuracion["alfabeto_entrada"]
     if not estados or not cinta:
-        raise ValueError("Los estados y el alfabeto de cinta no pueden estar vacíos")
+        raise ValueError("Los estados y el alfabeto de cinta no pueden estar vacios")
     if any(len(simbolo) != 1 for simbolo in entrada):
-        raise ValueError("Cada símbolo de entrada debe tener un carácter")
+        raise ValueError("Cada simbolo de entrada debe tener un caracter")
     if any(simbolo not in cinta for simbolo in entrada):
         raise ValueError("El alfabeto de entrada debe estar incluido en el de cinta")
     for campo in ["vacio", "estado_inicial", "estado_aceptacion", "estado_rechazo"]:
@@ -93,7 +93,7 @@ def validar_configuracion(configuracion):
         if configuracion[campo] not in estados:
             raise ValueError(f"El campo {campo} debe indicar un estado declarado")
     if configuracion["estado_aceptacion"] == configuracion["estado_rechazo"]:
-        raise ValueError("Los estados de aceptación y rechazo deben ser distintos")
+        raise ValueError("Los estados de aceptacion y rechazo deben ser distintos")
 
     if not isinstance(configuracion["transiciones"], dict):
         raise ValueError("Las transiciones deben ser un objeto JSON")
@@ -101,13 +101,13 @@ def validar_configuracion(configuracion):
     for (estado, simbolo), instruccion in transiciones.items():
         siguiente, escritura, movimiento = instruccion
         if not all(isinstance(elemento, str) for elemento in instruccion):
-            raise ValueError("Los tres elementos de una transición deben ser texto")
+            raise ValueError("Los tres elementos de una transicion deben ser texto")
         if estado not in estados or siguiente not in estados:
-            raise ValueError("Una transición usa un estado no declarado")
+            raise ValueError("Una transicion usa un estado no declarado")
         if simbolo not in cinta:
-            raise ValueError("Una transición lee un símbolo fuera del alfabeto de cinta")
+            raise ValueError("Una transicion lee un simbolo fuera del alfabeto de cinta")
         if escritura != "-" and escritura not in cinta:
-            raise ValueError("Una transición escribe un símbolo fuera del alfabeto de cinta")
+            raise ValueError("Una transicion escribe un simbolo fuera del alfabeto de cinta")
         if movimiento not in ["I", "D"]:
             raise ValueError("El movimiento debe ser I o D")
 
@@ -122,7 +122,7 @@ def crear_cinta(palabra):
 def ejecutar_transicion(cinta, cabezal, instruccion):
     siguiente, escritura, movimiento = instruccion
 
-    # En escritura, "-" conserva el símbolo actual de la celda sin reescribir.
+    # En escritura, "-" conserva el simbolo actual de la celda sin reescribir.
     if escritura != "-":
         cinta[cabezal] = escritura
 
@@ -131,14 +131,14 @@ def ejecutar_transicion(cinta, cabezal, instruccion):
     elif movimiento == "I":
         cabezal -= 1
     else:
-        raise ValueError(f"Movimiento inválido: {movimiento}")
+        raise ValueError(f"Movimiento invalido: {movimiento}")
 
     return siguiente, cabezal
 
 
 def ejecutar_maquina(palabra, configuracion, transiciones):
     if any(simbolo not in configuracion["alfabeto_entrada"] for simbolo in palabra):
-        raise ValueError("La palabra contiene símbolos fuera del alfabeto de entrada")
+        raise ValueError("La palabra contiene simbolos fuera del alfabeto de entrada")
 
     cinta = crear_cinta(palabra)
     cabezal = 0
@@ -170,17 +170,17 @@ def leer_entero(texto, mensaje_error):
 def leer_instancia(palabra):
     partes = palabra.split(";")
     if len(partes) != 2:
-        raise ValueError("Use números separados por comas, punto y coma y objetivo: 3,4,5;9")
+        raise ValueError("Use numeros separados por comas, punto y coma y objetivo: 3,4,5;9")
 
     conjunto = []
     if partes[0].strip() != "":
         for elemento in partes[0].split(","):
-            numero = leer_entero(elemento.strip(), "Use enteros escritos con dígitos")
+            numero = leer_entero(elemento.strip(), "Use enteros escritos con digitos")
             if numero in conjunto:
                 raise ValueError("No repita elementos: S es un conjunto")
             conjunto.append(numero)
 
-    objetivo = leer_entero(partes[1].strip(), "El objetivo debe ser un entero escrito con dígitos")
+    objetivo = leer_entero(partes[1].strip(), "El objetivo debe ser un entero escrito con digitos")
     return conjunto, objetivo
 
 
@@ -195,7 +195,7 @@ def codificar_instancia(conjunto, objetivo):
             palabra += "n" * abs(numero)
 
     palabra += "#"
-    # Se codifica -T para comprobar mediante cancelación si suma(S') - T = 0.
+    # Se codifica -T para comprobar mediante cancelacion si suma(S') - T = 0.
     if objetivo >= 0:
         palabra += "n" * objetivo
     else:
@@ -231,7 +231,7 @@ def leer_archivo(ruta):
     with open(ruta, "r", encoding="utf-8-sig") as archivo:
         lineas = archivo.read().splitlines()
     if len(lineas) > 1:
-        raise ValueError("El archivo debe tener una sola palabra en una sola línea")
+        raise ValueError("El archivo debe tener una sola palabra en una sola linea")
     if len(lineas) == 0:
         return ""
     return lineas[0]
@@ -240,10 +240,10 @@ def leer_archivo(ruta):
 def main():
     try:
         print("1. Suma de subconjuntos")
-        print("2. Otra máquina de Turing desde JSON")
-        modo = input("Seleccione una opción: ").strip()
+        print("2. Otra maquina de Turing desde JSON")
+        modo = input("Seleccione una opcion: ").strip()
         if modo not in ["1", "2"]:
-            raise ValueError("Opción no válida")
+            raise ValueError("Opcion no valida")
 
         configuracion = None
         if modo == "2":
@@ -255,14 +255,14 @@ def main():
 
         print("1. Ingresar por teclado")
         print("2. Leer desde un archivo")
-        entrada = input("Seleccione una opción: ").strip()
+        entrada = input("Seleccione una opcion: ").strip()
         ruta_entrada = None
         ruta_salida = None
 
         if entrada == "1":
             if modo == "1":
                 print("Formato: 3,34,4,12,5,2;9")
-                print("Antes del punto y coma va S; después va T.")
+                print("Antes del punto y coma va S; despues va T.")
             palabra = input("Ingrese la palabra: ")
         elif entrada == "2":
             ruta_entrada = Path(input("Ruta del archivo de entrada: ").strip())
@@ -271,7 +271,7 @@ def main():
                 raise ValueError("El archivo de entrada no puede llamarse resultado.txt")
             palabra = leer_archivo(ruta_entrada)
         else:
-            raise ValueError("Opción no válida")
+            raise ValueError("Opcion no valida")
 
         if modo == "1":
             conjunto, objetivo = leer_instancia(palabra)
@@ -300,7 +300,7 @@ def main():
         print("Error:", error)
         return 1
     except (KeyboardInterrupt, MemoryError):
-        print("\nEjecución interrumpida o memoria insuficiente. No se determinó la respuesta.")
+        print("\nEjecucion interrumpida o memoria insuficiente. No se determino la respuesta.")
         return 2
 
 
