@@ -5,13 +5,10 @@ Integrantes:
 - Pablo Cofré González - 21.918.223-6
 - Ignacio Vásquez Rodríguez - 21.954.896-6
 
-Resumen: simulador determinista de máquina de Turing de una cinta con movimientos
-izquierda (I) y derecha (D). Para Subset Sum carga la máquina fija desde
-subset_sum.json, codifica el conjunto S y el objetivo T en unario con signo
-(p para +1, n para -1), enumera las selecciones posibles (E excluido, M incluido)
-y cancela marcas opuestas para decidir si algún subconjunto suma T. También
-permite cargar otras máquinas desde archivos JSON y acepta entrada por teclado o
-archivo de texto plano.
+Resumen: amplía el simulador determinista de una cinta (movimientos I y D) para
+decidir Subset Sum desde subset_sum.json. Codifica S y T en unario con signo
+(p para +1, n para -1), prueba selecciones (E excluido, M incluido) y cancela
+marcas opuestas. También permite cargar otras máquinas desde JSON por teclado o archivo.
 """
 
 import json
@@ -19,8 +16,6 @@ import sys
 from ast import literal_eval
 from pathlib import Path
 
-
-# --- Carga, validación y simulación genérica de la máquina de Turing ---
 
 def comprobar_claves(pares):
     objeto = {}
@@ -50,9 +45,7 @@ def preparar_transiciones(transiciones_json):
         if not all(isinstance(elemento, str) for elemento in par):
             raise ValueError(f"El estado y el símbolo deben ser texto: {clave}")
         if not isinstance(instruccion, list) or len(instruccion) != 3:
-            raise ValueError(
-                f"La transición debe indicar estado, escritura y movimiento: {clave}"
-            )
+            raise ValueError(f"La transición debe indicar estado, escritura y movimiento: {clave}")
         if par in transiciones:
             raise ValueError(f"Transición repetida: {clave}")
 
@@ -144,20 +137,19 @@ def ejecutar_transicion(cinta, cabezal, instruccion):
 
 
 def ejecutar_maquina(palabra, configuracion, transiciones):
-    for simbolo in palabra:
-        if simbolo not in configuracion["alfabeto_entrada"]:
-            raise ValueError("La palabra contiene símbolos fuera del alfabeto de entrada")
+    if any(simbolo not in configuracion["alfabeto_entrada"] for simbolo in palabra):
+        raise ValueError("La palabra contiene símbolos fuera del alfabeto de entrada")
 
     cinta = crear_cinta(palabra)
     cabezal = 0
     estado = configuracion["estado_inicial"]
     blanco = configuracion["vacio"]
 
-    while estado != configuracion["estado_aceptacion"] and estado != configuracion["estado_rechazo"]:
+    while estado not in [configuracion["estado_aceptacion"], configuracion["estado_rechazo"]]:
         simbolo = cinta.get(cabezal, blanco)
-        if (estado, simbolo) not in transiciones:
+        instruccion = transiciones.get((estado, simbolo))
+        if instruccion is None:
             return False, cinta
-        instruccion = transiciones[(estado, simbolo)]
         estado, cabezal = ejecutar_transicion(cinta, cabezal, instruccion)
 
     return estado == configuracion["estado_aceptacion"], cinta
@@ -167,8 +159,6 @@ def simular(palabra, configuracion, transiciones):
     aceptada, _ = ejecutar_maquina(palabra, configuracion, transiciones)
     return aceptada
 
-
-# --- Preparación, codificación y lectura de resultado para Subset Sum ---
 
 def leer_entero(texto, mensaje_error):
     digitos = texto[1:] if texto.startswith(("-", "+")) else texto
@@ -180,9 +170,7 @@ def leer_entero(texto, mensaje_error):
 def leer_instancia(palabra):
     partes = palabra.split(";")
     if len(partes) != 2:
-        raise ValueError(
-            "Use números separados por comas, punto y coma y objetivo: 3,4,5;9"
-        )
+        raise ValueError("Use números separados por comas, punto y coma y objetivo: 3,4,5;9")
 
     conjunto = []
     if partes[0].strip() != "":
@@ -192,15 +180,12 @@ def leer_instancia(palabra):
                 raise ValueError("No repita elementos: S es un conjunto")
             conjunto.append(numero)
 
-    objetivo = leer_entero(
-        partes[1].strip(), "El objetivo debe ser un entero escrito con dígitos"
-    )
+    objetivo = leer_entero(partes[1].strip(), "El objetivo debe ser un entero escrito con dígitos")
     return conjunto, objetivo
 
 
 def codificar_instancia(conjunto, objetivo):
-    # Cada p representa +1 y cada n representa -1.
-    # E marca el inicio de un elemento inicialmente excluido.
+    # Cada p representa +1 y cada n representa -1; E marca un elemento inicialmente excluido.
     palabra = "^"
     for numero in conjunto:
         palabra += "E"
@@ -210,7 +195,7 @@ def codificar_instancia(conjunto, objetivo):
             palabra += "n" * abs(numero)
 
     palabra += "#"
-    # Se codifica -T para que la máquina compruebe si suma(S') - T = 0.
+    # Se codifica -T para comprobar mediante cancelación si suma(S') - T = 0.
     if objetivo >= 0:
         palabra += "n" * objetivo
     else:
@@ -241,8 +226,6 @@ def resolver_subconjuntos(conjunto, objetivo, ruta_maquina=None):
     subconjunto = extraer_subconjunto(palabra, cinta, conjunto) if aceptada else []
     return aceptada, subconjunto
 
-
-# --- Entrada, salida y menú principal ---
 
 def leer_archivo(ruta):
     with open(ruta, "r", encoding="utf-8-sig") as archivo:

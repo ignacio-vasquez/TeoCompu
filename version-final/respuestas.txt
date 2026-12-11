@@ -3,70 +3,49 @@ EVALUACIÓN 4 - RESPUESTAS TEÓRICAS
 2. SEGÚN LA TEORÍA DE LA COMPUTABILIDAD, ¿EL LENGUAJE ANTERIOR PODRÍA SER
 RESUELTO POR UNA MÁQUINA DE TURING Y UN ALGORITMO? ¿Y POR QUÉ?
 
-Sí. El lenguaje correspondiente al problema Subset Sum es decidible, es decir,
-pertenece a los lenguajes recursivos (LR) y, en consecuencia, también a los
-lenguajes recursivamente enumerables (LRE).
+Sí. El lenguaje del problema Subset Sum es recursivo (decidible) y, por lo tanto,
+también es recursivamente enumerable (LRE).
 
-Para una entrada válida con un conjunto finito S de n elementos y un objetivo T,
-existen exactamente 2^n subconjuntos posibles (incluyendo el subconjunto vacío,
-cuya suma es 0). Un algoritmo puede enumerar cada uno de estos subconjuntos,
-calcular la suma de sus elementos y compararla con T:
-- Si encuentra al menos un subconjunto cuya suma es igual a T, se detiene y
-  acepta la entrada.
-- Si termina de revisar los 2^n subconjuntos sin encontrar ninguno que sume T,
-  se detiene y rechaza la entrada.
+Para un conjunto finito S de n elementos y un objetivo T, existen exactamente 2^n
+subconjuntos posibles (incluyendo el vacío, cuya suma es 0). Un algoritmo puede
+recorrerlos uno a uno, calcular la suma de cada subconjunto y compararla con T:
+- Si encuentra uno cuya suma es T, se detiene y acepta.
+- Si termina de revisar los 2^n subconjuntos sin éxito, se detiene y rechaza.
 
-Dado que S es finito, la cantidad de subconjuntos a probar es finita y cada
-suma y comparación requiere un número finito de pasos. Por lo tanto, existe una
-Máquina de Turing determinista de una sola cinta que siempre se detiene (ya sea
-en el estado de aceptación o en el de rechazo), cumpliendo la definición de
-lenguaje recursivo. Como todo lenguaje recursivo es también recursivamente
-enumerable, el problema pertenece a ambas clases.
+Como S es finito, la búsqueda siempre termina en una cantidad finita de pasos.
+Por eso existe una Máquina de Turing determinista que siempre se detiene (en
+aceptación o rechazo), lo que define a un lenguaje recursivo. Como todo lenguaje
+recursivo es recursivamente enumerable, pertenece también a LRE.
 
-En nuestro programa, esta decisión se realiza ejecutando la tabla fija de
-transiciones definida en subset_sum.json sobre una sola cinta: la máquina
-recorre las 2^n selecciones mediante marcas E y M, cancela marcas unitarias de
-signos opuestos (p y n) y solo acepta o rechaza al finalizar la verificación.
-
-En contraste, el modo genérico del simulador permite cargar otras máquinas de
-Turing para lenguajes LRE en general, donde una máquina reconocedora podría no
-detenerse nunca ante una palabra que no pertenece al lenguaje.
+En nuestro programa, esta decisión se ejecuta mediante la tabla fija de
+subset_sum.json sobre una sola cinta: la máquina enumera las selecciones (E/M)
+y cancela marcas unitarias opuestas (p/n) hasta aceptar o agotar los casos.
+En cambio, en el modo genérico para lenguajes LRE arbitrarios, una máquina
+reconocedora podría no detenerse ante palabras fuera del lenguaje.
 
 
 3. SEGÚN LA TEORÍA DE LA COMPLEJIDAD, ¿CUÁL ES LA CATEGORÍA DEL LENGUAJE
 ANTERIOR?
 
-En su formulación estándar como problema de decisión (con números enteros
-representados en binario o decimal, como los que ingresa el usuario), Subset Sum
-pertenece a la clase NP y es NP-completo:
+En su versión estándar de decisión (con enteros representados en binario o
+decimal), Subset Sum pertenece a NP y es NP-completo:
 
-1. Pertenece a NP: si se entrega un subconjunto S' como certificado o propuesta
-   de solución, es posible verificar en tiempo polinomial respecto del tamaño de
-   la entrada si todos sus elementos pertenecen a S y si su suma es igual a T.
+- Pertenece a NP: dado un subconjunto S' como propuesta de solución, se puede
+  verificar en tiempo polinomial respecto del tamaño de la entrada si S' es
+  subconjunto de S y si sus elementos suman T.
+- Es NP-completo: además de estar en NP, todo problema de NP puede reducirse a
+  Subset Sum en tiempo polinomial. Al admitir enteros positivos, negativos y
+  cero, sigue en NP y sigue siendo NP-completo porque incluye el caso clásico.
 
-2. Es NP-completo: además de pertenecer a NP, cualquier problema de la clase NP
-   puede reducirse a Subset Sum en tiempo polinomial. Es decir, es uno de los
-   problemas más difíciles dentro de NP. Cuando se admiten enteros positivos,
-   negativos y cero, sigue estando en NP (la verificación sigue siendo polinomial)
-   y continúa siendo NP-completo (incluye como caso particular la versión clásica
-   de enteros positivos).
+Es importante distinguir la complejidad del problema de la de nuestra máquina:
+- Nuestra implementación enumera hasta 2^n selecciones y traduce cada entero de
+  magnitud k a k marcas unarias en la cinta, lo que vuelve la cinta y el tiempo
+  exponenciales respecto de la cantidad de dígitos de la entrada decimal.
+- Esto responde a mantener una tabla simple de 14 estados en una cinta, no a la
+  definición de NP-completitud (de hecho, si la entrada ya estuviera en unario,
+  el problema admitiría algoritmos polinomiales).
 
-Es importante distinguir la complejidad intrínseca del problema de la complejidad
-de nuestra implementación:
-- Nuestra máquina de Turing enumera hasta 2^n selecciones (crecimiento
-  exponencial en n) y además convierte cada número entero de magnitud k a k
-  marcas unarias en la cinta. Si la entrada tiene números grandes en decimal,
-  esa expansión unaria multiplica el largo de la cinta de manera exponencial
-  respecto de la cantidad de dígitos.
-- Esta decisión de diseño prioriza la simplicidad de una tabla finita de
-  14 estados en una sola cinta, pero no debe confundirse con la definición de
-  NP-completitud: el problema es NP-completo por su estructura teórica cuando
-  los números se codifican en binario o decimal (de hecho, si la entrada ya
-  viniera dada en unario, Subset Sum admitiría algoritmos polinomiales mediante
-  programación dinámica).
-
-Por último, NP significa "tiempo polinomial no determinista" (Non-deterministic
-Polynomial time), no "no polinomial". Que Subset Sum sea NP-completo significa
-que no se conoce un algoritmo polinomial determinista para resolverlo en el
-caso general, pero no demuestra que sea imposible que exista uno, ya que esa
-respuesta depende de la pregunta abierta P vs. NP.
+Finalmente, NP significa tiempo polinomial no determinista, no "no polinomial".
+Ser NP-completo indica que no se conoce un algoritmo polinomial determinista
+para resolverlo en general, no que esté demostrado que sea imposible (pregunta
+abierta P vs. NP).
