@@ -1,0 +1,119 @@
+EVALUACION 3 - SIMULADOR DE MAQUINA DE TURING
+
+1. REQUISITOS
+
+Python 3. No se requiere instalar librerias externas.
+Se utilizan json, sys, ast y pathlib, incluidos en Python.
+
+2. ARCHIVOS
+
+main.py: programa principal, desarrollado con funciones.
+transiciones.json: configuracion de la maquina que se ejecutara.
+leeme.txt: instrucciones de uso y formato de los datos.
+
+Mantener main.py y transiciones.json en la misma carpeta. El programa busca
+el JSON junto a main.py, aunque se ejecute desde otra ubicacion.
+
+3. EJECUCION
+
+Abrir una terminal en la carpeta que contiene los archivos y ejecutar:
+
+    python3 main.py
+
+Si la instalacion utiliza el comando python, ejecutar:
+
+    python main.py
+
+El programa mostrara:
+
+    Ingrese la palabra:
+
+Escribir la palabra y presionar Enter. Para ingresar la palabra vacia,
+presionar Enter sin escribir caracteres. Cada ejecucion procesa una palabra;
+para probar otra, ejecutar nuevamente el programa.
+
+4. ENTRADA Y SALIDA
+
+La entrada es una linea de texto. Cada caracter representa un simbolo y debe
+pertenecer al alfabeto_entrada de la configuracion. Se distinguen mayusculas
+y minusculas. Los espacios no se eliminan automaticamente.
+
+El resultado sera Palabra aceptada o Palabra rechazada. No se muestra la cinta,
+los estados ni las transiciones durante el procesamiento.
+
+Ejemplos con el JSON incluido:
+
+    Ingrese la palabra: aabb
+    Palabra aceptada
+
+    Ingrese la palabra: aab
+    Palabra rechazada
+
+Una palabra con simbolos fuera del alfabeto de entrada muestra Palabra rechazada.
+Si falta una transicion durante la ejecucion, tambien se rechaza.
+Los errores de archivo o configuracion se informan como Error de configuracion;
+no representan el rechazo de una palabra. Si la entrada termina sin recibirse
+una linea, se informa No se recibio una palabra.
+
+5. FORMATO DEL JSON
+
+La configuracion contiene los siguientes ocho campos:
+
+alfabeto_cinta: lista de todos los simbolos que puede contener la cinta.
+alfabeto_entrada: lista de simbolos permitidos en la palabra de entrada.
+vacio: simbolo blanco, incluido en alfabeto_cinta y excluido de alfabeto_entrada.
+estados: lista de nombres de estados.
+estado_inicial: nombre del estado donde comienza la ejecucion.
+estado_aceptacion: nombre del estado que indica aceptacion.
+estado_rechazo: nombre del estado que indica rechazo.
+transiciones: objeto que asocia cada par estado/simbolo con una instruccion.
+
+Cada simbolo de entrada debe tener un caracter. Una marca de cinta como X1
+ocupa una sola celda y se puede escribir y leer como un simbolo. Los nombres de estados
+pueden tener varios caracteres. No repetir elementos dentro de las listas.
+Los estados inicial, de aceptacion y de rechazo deben estar declarados en estados;
+los estados de aceptacion y rechazo deben ser distintos.
+
+Ejemplo de una entrada dentro del objeto transiciones:
+
+    "('q0', 'a')": ["q1", "X", "D"]
+
+La clave es un texto que representa el par (estado actual, simbolo leido).
+El valor contiene, en orden: estado siguiente, simbolo a escribir y movimiento.
+El ejemplo indica escribir X, mover el cabezal a la derecha y pasar a q1,
+cuando la maquina esta en q0 leyendo a.
+
+Movimientos: I = izquierda, D = derecha, - = no mover.
+En la escritura, - significa conservar el simbolo actual. Se interpreta siempre
+como una instruccion de no escritura, no como la escritura de un guion literal.
+Los simbolos leidos y escritos deben pertenecer al alfabeto de cinta, salvo
+el guion de no escritura. Todos los estados usados deben estar declarados.
+No puede haber dos reglas para el mismo par estado/simbolo: la maquina es
+determinista. Las claves del objeto JSON tampoco deben estar repetidas.
+Si se repite una clave, la carga se detiene con un error de configuracion.
+
+6. FUNCIONAMIENTO
+
+La cinta se representa con posiciones enteras y comienza con la palabra escrita
+desde la posicion cero. El cabezal empieza en cero. Una posicion no escrita
+se interpreta como el blanco configurado. La cinta permite movimientos a ambos
+lados y no tiene un limite artificial de posiciones.
+
+El programa lee el simbolo bajo el cabezal, busca su regla, escribe, mueve el
+cabezal y actualiza el estado. Repite hasta alcanzar aceptacion, rechazo o una
+transicion ausente. Leer un blanco no detiene por si solo la ejecucion.
+
+No se impone un tope de pasos ni se detectan ciclos. Si una maquina cargada no
+se detiene, el programa puede continuar indefinidamente. Se puede interrumpir
+manualmente con Ctrl+C. La memoria y el tiempo disponibles dependen del equipo.
+
+7. CONFIGURACION INCLUIDA
+
+El lenguaje procesado depende de las transiciones, no de un lenguaje fijo en
+el codigo Python. Para ejecutar otra maquina, reemplazar transiciones.json
+por una configuracion valida que mantenga el formato descrito.
+
+El JSON incluido conserva el archivo del profesor sin cambios. Con sus reglas
+se aceptan tambien la palabra vacia y abab; por lo tanto, no reconoce exactamente
+el lenguaje a^n b^n con n >= 1. El simulador ejecuta las reglas recibidas y no
+las corrige automaticamente.
