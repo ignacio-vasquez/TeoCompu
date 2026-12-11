@@ -1,0 +1,456 @@
+{
+    "alfabeto_cinta": [
+        "^",
+        "E",
+        "M",
+        "p",
+        "n",
+        "P",
+        "N",
+        "#",
+        "x",
+        "y",
+        "$",
+        "_"
+    ],
+    "alfabeto_entrada": [
+        "^",
+        "E",
+        "p",
+        "n",
+        "#",
+        "$"
+    ],
+    "vacio": "_",
+    "estados": [
+        "inicio",
+        "excluir",
+        "incluir",
+        "objetivo",
+        "volver",
+        "buscar",
+        "buscar_negativa",
+        "buscar_positiva",
+        "limpiar",
+        "ir_final",
+        "incrementar",
+        "reiniciar",
+        "aceptar",
+        "rechazar"
+    ],
+    "estado_inicial": "inicio",
+    "estado_aceptacion": "aceptar",
+    "estado_rechazo": "rechazar",
+    "transiciones": {
+        "('inicio', '^')": [
+            "excluir",
+            "^",
+            "D"
+        ],
+        "('excluir', 'p')": [
+            "excluir",
+            "p",
+            "D"
+        ],
+        "('excluir', 'n')": [
+            "excluir",
+            "n",
+            "D"
+        ],
+        "('excluir', 'E')": [
+            "excluir",
+            "E",
+            "D"
+        ],
+        "('excluir', 'M')": [
+            "incluir",
+            "M",
+            "D"
+        ],
+        "('incluir', 'p')": [
+            "incluir",
+            "P",
+            "D"
+        ],
+        "('incluir', 'n')": [
+            "incluir",
+            "N",
+            "D"
+        ],
+        "('incluir', 'M')": [
+            "incluir",
+            "M",
+            "D"
+        ],
+        "('incluir', 'E')": [
+            "excluir",
+            "E",
+            "D"
+        ],
+        "('excluir', '#')": [
+            "objetivo",
+            "#",
+            "D"
+        ],
+        "('incluir', '#')": [
+            "objetivo",
+            "#",
+            "D"
+        ],
+        "('objetivo', 'p')": [
+            "objetivo",
+            "P",
+            "D"
+        ],
+        "('objetivo', 'n')": [
+            "objetivo",
+            "N",
+            "D"
+        ],
+        "('objetivo', '$')": [
+            "volver",
+            "$",
+            "I"
+        ],
+        "('volver', 'E')": [
+            "volver",
+            "E",
+            "I"
+        ],
+        "('volver', 'M')": [
+            "volver",
+            "M",
+            "I"
+        ],
+        "('volver', 'p')": [
+            "volver",
+            "p",
+            "I"
+        ],
+        "('volver', 'n')": [
+            "volver",
+            "n",
+            "I"
+        ],
+        "('volver', 'P')": [
+            "volver",
+            "P",
+            "I"
+        ],
+        "('volver', 'N')": [
+            "volver",
+            "N",
+            "I"
+        ],
+        "('volver', '#')": [
+            "volver",
+            "#",
+            "I"
+        ],
+        "('volver', 'x')": [
+            "volver",
+            "x",
+            "I"
+        ],
+        "('volver', 'y')": [
+            "volver",
+            "y",
+            "I"
+        ],
+        "('volver', '^')": [
+            "buscar",
+            "^",
+            "D"
+        ],
+        "('buscar', 'E')": [
+            "buscar",
+            "E",
+            "D"
+        ],
+        "('buscar', 'M')": [
+            "buscar",
+            "M",
+            "D"
+        ],
+        "('buscar', 'p')": [
+            "buscar",
+            "p",
+            "D"
+        ],
+        "('buscar', 'n')": [
+            "buscar",
+            "n",
+            "D"
+        ],
+        "('buscar', '#')": [
+            "buscar",
+            "#",
+            "D"
+        ],
+        "('buscar', 'x')": [
+            "buscar",
+            "x",
+            "D"
+        ],
+        "('buscar', 'y')": [
+            "buscar",
+            "y",
+            "D"
+        ],
+        "('buscar', 'P')": [
+            "buscar_negativa",
+            "x",
+            "D"
+        ],
+        "('buscar', 'N')": [
+            "buscar_positiva",
+            "y",
+            "D"
+        ],
+        "('buscar', '$')": [
+            "aceptar",
+            "$",
+            "D"
+        ],
+        "('buscar_negativa', 'E')": [
+            "buscar_negativa",
+            "E",
+            "D"
+        ],
+        "('buscar_negativa', 'M')": [
+            "buscar_negativa",
+            "M",
+            "D"
+        ],
+        "('buscar_negativa', 'p')": [
+            "buscar_negativa",
+            "p",
+            "D"
+        ],
+        "('buscar_negativa', 'n')": [
+            "buscar_negativa",
+            "n",
+            "D"
+        ],
+        "('buscar_negativa', 'P')": [
+            "buscar_negativa",
+            "P",
+            "D"
+        ],
+        "('buscar_negativa', '#')": [
+            "buscar_negativa",
+            "#",
+            "D"
+        ],
+        "('buscar_negativa', 'x')": [
+            "buscar_negativa",
+            "x",
+            "D"
+        ],
+        "('buscar_negativa', 'y')": [
+            "buscar_negativa",
+            "y",
+            "D"
+        ],
+        "('buscar_negativa', 'N')": [
+            "volver",
+            "y",
+            "I"
+        ],
+        "('buscar_positiva', 'E')": [
+            "buscar_positiva",
+            "E",
+            "D"
+        ],
+        "('buscar_positiva', 'M')": [
+            "buscar_positiva",
+            "M",
+            "D"
+        ],
+        "('buscar_positiva', 'p')": [
+            "buscar_positiva",
+            "p",
+            "D"
+        ],
+        "('buscar_positiva', 'n')": [
+            "buscar_positiva",
+            "n",
+            "D"
+        ],
+        "('buscar_positiva', 'N')": [
+            "buscar_positiva",
+            "N",
+            "D"
+        ],
+        "('buscar_positiva', '#')": [
+            "buscar_positiva",
+            "#",
+            "D"
+        ],
+        "('buscar_positiva', 'x')": [
+            "buscar_positiva",
+            "x",
+            "D"
+        ],
+        "('buscar_positiva', 'y')": [
+            "buscar_positiva",
+            "y",
+            "D"
+        ],
+        "('buscar_positiva', 'P')": [
+            "volver",
+            "x",
+            "I"
+        ],
+        "('buscar_negativa', '$')": [
+            "limpiar",
+            "$",
+            "I"
+        ],
+        "('buscar_positiva', '$')": [
+            "limpiar",
+            "$",
+            "I"
+        ],
+        "('limpiar', 'P')": [
+            "limpiar",
+            "p",
+            "I"
+        ],
+        "('limpiar', 'x')": [
+            "limpiar",
+            "p",
+            "I"
+        ],
+        "('limpiar', 'N')": [
+            "limpiar",
+            "n",
+            "I"
+        ],
+        "('limpiar', 'y')": [
+            "limpiar",
+            "n",
+            "I"
+        ],
+        "('limpiar', 'E')": [
+            "limpiar",
+            "E",
+            "I"
+        ],
+        "('limpiar', 'M')": [
+            "limpiar",
+            "M",
+            "I"
+        ],
+        "('limpiar', 'p')": [
+            "limpiar",
+            "p",
+            "I"
+        ],
+        "('limpiar', 'n')": [
+            "limpiar",
+            "n",
+            "I"
+        ],
+        "('limpiar', '#')": [
+            "limpiar",
+            "#",
+            "I"
+        ],
+        "('limpiar', '^')": [
+            "ir_final",
+            "^",
+            "D"
+        ],
+        "('ir_final', 'E')": [
+            "ir_final",
+            "E",
+            "D"
+        ],
+        "('ir_final', 'M')": [
+            "ir_final",
+            "M",
+            "D"
+        ],
+        "('ir_final', 'p')": [
+            "ir_final",
+            "p",
+            "D"
+        ],
+        "('ir_final', 'n')": [
+            "ir_final",
+            "n",
+            "D"
+        ],
+        "('ir_final', '#')": [
+            "ir_final",
+            "#",
+            "D"
+        ],
+        "('ir_final', '$')": [
+            "incrementar",
+            "$",
+            "I"
+        ],
+        "('incrementar', 'p')": [
+            "incrementar",
+            "p",
+            "I"
+        ],
+        "('incrementar', 'n')": [
+            "incrementar",
+            "n",
+            "I"
+        ],
+        "('incrementar', '#')": [
+            "incrementar",
+            "#",
+            "I"
+        ],
+        "('incrementar', 'M')": [
+            "incrementar",
+            "E",
+            "I"
+        ],
+        "('incrementar', 'E')": [
+            "reiniciar",
+            "M",
+            "I"
+        ],
+        "('incrementar', '^')": [
+            "rechazar",
+            "^",
+            "D"
+        ],
+        "('reiniciar', 'E')": [
+            "reiniciar",
+            "E",
+            "I"
+        ],
+        "('reiniciar', 'M')": [
+            "reiniciar",
+            "M",
+            "I"
+        ],
+        "('reiniciar', 'p')": [
+            "reiniciar",
+            "p",
+            "I"
+        ],
+        "('reiniciar', 'n')": [
+            "reiniciar",
+            "n",
+            "I"
+        ],
+        "('reiniciar', '#')": [
+            "reiniciar",
+            "#",
+            "I"
+        ],
+        "('reiniciar', '^')": [
+            "excluir",
+            "^",
+            "D"
+        ]
+    }
+}

@@ -1,0 +1,112 @@
+EVALUACIÓN 4 - SIMULADOR DE MÁQUINA DE TURING (SUBSET SUM)
+
+1. REQUISITOS
+Python 3 (probado en Python 3.14). No se requiere instalar librerías externas.
+El programa utiliza únicamente módulos de la biblioteca estándar de Python:
+json, sys, ast y pathlib.
+
+2. EJECUCIÓN
+Desde la carpeta del proyecto, ejecutar:
+    python3 main.py
+En Windows también se puede ejecutar:
+    py main.py
+
+El menú principal ofrece dos modos:
+    1. Suma de subconjuntos (carga automáticamente subset_sum.json)
+    2. Otra máquina de Turing desde JSON (permite probar máquinas genéricas)
+
+Luego permite elegir el método de entrada:
+    1. Ingresar por teclado
+    2. Leer desde un archivo de texto plano
+
+Cada ejecución procesa una única palabra.
+
+3. FORMATO DE ENTRADA PARA SUMA DE SUBCONJUNTOS
+Escribir los elementos del conjunto S separados por comas, un punto y coma (;)
+y finalmente el objetivo T:
+    3,34,4,12,5,2;9
+Esto representa S = {3, 34, 4, 12, 5, 2} y T = 9.
+
+Reglas del formato:
+- Se admiten números enteros positivos, negativos y cero, tanto en S como en T.
+- Se permiten espacios alrededor de los números.
+- No escribir S=, T=, llaves {} ni corchetes [].
+- No se permiten elementos repetidos en S, ya que matemáticamente S es un conjunto;
+  si se ingresan duplicados, el programa informa un error de entrada.
+- Para el conjunto vacío y objetivo cero, escribir:
+    ;0
+  El subconjunto vacío está permitido y su suma es 0.
+
+4. ENTRADA Y SALIDA POR ARCHIVO
+Para usar entrada por archivo, crear un archivo de texto plano (UTF-8) que
+contenga una sola palabra en una única línea, por ejemplo:
+    3,34,4,12,5,2;9
+Se permite un salto de línea al final, pero no múltiples líneas ni varias palabras.
+
+Al seleccionar la opción de archivo e ingresar su ruta:
+- El programa muestra el resultado en pantalla.
+- Además, guarda la respuesta en un archivo llamado resultado.txt en la misma
+  carpeta donde se encuentra el archivo de entrada (reemplazándolo si ya existe).
+- El archivo de entrada no puede llamarse resultado.txt.
+
+5. FORMATO DE SALIDA
+En modo Suma de subconjuntos:
+- Si existe un subconjunto cuya suma es T:
+    Verdadero - Palabra aceptada
+    Subconjunto: [4, 5]
+  (Puede existir más de un subconjunto válido; se muestra el primero encontrado).
+- Si ningún subconjunto suma T:
+    Falso - Palabra rechazada
+
+En modo Otra máquina de Turing desde JSON:
+- Muestra "Palabra aceptada" o "Palabra rechazada".
+
+Los errores de formato, de archivo o de configuración se informan como errores
+y no se confunden con un rechazo de la palabra.
+
+6. FUNCIONAMIENTO DE LA MÁQUINA DE SUBSET SUM (subset_sum.json)
+La máquina está definida en el archivo independiente subset_sum.json con
+14 estados, 82 transiciones, una única cinta y movimientos exclusivamente hacia
+la izquierda (I) o la derecha (D).
+
+Codificación en cinta:
+- p representa +1 y n representa -1 (el 0 no agrega marcas p ni n).
+- E marca un elemento actualmente excluido; M marca un elemento incluido.
+- ^ delimita el inicio de la cinta, # separa S del objetivo y $ marca el final.
+- _ es el símbolo en blanco.
+- El objetivo T se codifica con el signo contrario para verificar si
+  suma(S') - T = 0.
+
+Ejemplo: 2,1;3 se codifica como ^EppEp#nnn$. Si ambos elementos pasan a estar
+seleccionados (^MppMp#nnn$), la máquina convierte sus marcas a mayúsculas (P, N)
+y cancela parejas opuestas marcándolas con x e y. Si logra cancelar todas las
+marcas, acepta; si sobra alguna, restaura la cinta y avanza a la siguiente
+selección (tratando E como 0 y M como 1). Cuando se agotan todas las
+selecciones sin éxito, rechaza.
+
+7. MODO GENÉRICO Y CONFIGURACIÓN JSON
+Tanto subset_sum.json como cualquier máquina cargada en la opción 2 declaran los
+ocho campos requeridos: alfabeto_cinta, alfabeto_entrada, vacio, estados,
+estado_inicial, estado_aceptacion, estado_rechazo y transiciones.
+
+En la opción 2, si se presiona Enter sin escribir ruta, se carga transiciones.json
+(ejemplo de a^n b^n adaptado a movimientos I y D).
+- Cada transición tiene la forma "('estado', 'simbolo')": ["siguiente", "escritura", "movimiento"].
+- Los movimientos permitidos son únicamente "I" (izquierda) y "D" (derecha).
+- En la posición de escritura, el guion "-" indica conservar el símbolo leído.
+- Una transición ausente produce rechazo.
+- No hay límite artificial de pasos; si una máquina entra en ciclo infinito, puede
+  interrumpirse con Ctrl+C (lo cual se informa como interrupción, no como rechazo).
+
+8. LIMITACIONES
+La representación numérica es unaria: un número de magnitud k ocupa k celdas
+en la cinta (por ejemplo, 100 requiere 100 marcas). Además, la máquina enumera
+hasta 2^n selecciones para un conjunto de n elementos. Esta implementación busca
+claridad y fidelidad al modelo de cinta única, no eficiencia para números grandes.
+
+9. ARCHIVOS DE LA ENTREGA
+- main.py: simulador genérico, interfaz de entrada/salida y cabecera del grupo.
+- subset_sum.json: definición de los 14 estados y 82 transiciones de Subset Sum.
+- transiciones.json: máquina de ejemplo para probar el modo genérico.
+- leeme.txt: este archivo de instrucciones.
+- respuestas.txt: respuestas teóricas a las preguntas 2 y 3.
