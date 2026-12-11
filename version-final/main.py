@@ -2,8 +2,8 @@
 
 Integrantes:
 - Eric Cerna Lizama - 22.627.660-4
-- Pablo Cofre Gonzalez - 21.918.223-6
-- Ignacio Vasquez Rodriguez - 21.954.896-6
+- Pablo Cofré González - 21.918.223-6
+- Ignacio Vásquez Rodríguez - 21.954.896-6
 
 Resumen: amplia el simulador determinista de una cinta (movimientos I y D) para
 decidir Subset Sum desde subset_sum.json. Codifica S y T en unario con signo
